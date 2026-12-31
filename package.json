@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": "26.15.1"
+  },
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
     "dev": "docker compose up --detach --wait && pnpm --filter database build && pnpm --parallel --filter client --filter server dev",
