@@ -1,0 +1,4 @@
+packages:
+  - "apps/*"
+# Refuse to run on any Node version other than the one in package.json.
+engineStrict: true
