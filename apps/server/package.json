@@ -12,7 +12,8 @@
     "database": "workspace:*",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.4",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "stytch": "^15.0.0"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
