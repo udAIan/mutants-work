@@ -31,3 +31,14 @@ pnpm dev
 ```
 
 Open http://localhost:5180.
+
+## Deploy
+
+Every merge to `main` deploys. Railway runs the server, and builds the website and sends it to Cloudflare Pages. The database is on Neon.
+
+The setup is in `.railway/railway.ts`. After changing it, preview and apply it:
+
+```
+railway config plan
+railway config apply
+```
