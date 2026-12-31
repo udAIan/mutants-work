@@ -1,0 +1,8 @@
+#!/bin/sh
+# Blocks a commit that contains a secret.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks isn't installed, so this commit can't be checked for secrets. Install it (brew install gitleaks), then commit again." >&2
+  exit 1
+fi
+
+exec gitleaks git --pre-commit --staged --ignore-gitleaks-allow --redact --verbose --no-banner .

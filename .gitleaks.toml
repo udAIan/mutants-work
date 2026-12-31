@@ -1,0 +1,11 @@
+# Used by the git hooks and the pull request check.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "secret-file"
+description = "This kind of file holds secrets, so it never belongs in the repo."
+path = '''(^|/)\.env(\.[^/]+)?$|\.(pem|key|p12|pfx)$'''
+
+[[rules.allowlists]]
+paths = ['''(^|/)\.env\.example$''']

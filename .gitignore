@@ -1,0 +1,12 @@
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+# Claude Code saves approved commands here, and a command can contain a key.
+.claude/settings.local.json

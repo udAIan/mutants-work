@@ -1,0 +1,8 @@
+{
+  "name": "mutants-work",
+  "private": true,
+  "packageManager": "pnpm@10.24.0",
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks"
+  }
+}

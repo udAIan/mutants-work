@@ -1,0 +1,12 @@
+#!/bin/sh
+# Blocks a push that contains a secret. It catches commits that pre-commit never saw, such as rebased ones.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks isn't installed, so this push can't be checked for secrets. Install it (brew install gitleaks), then push again." >&2
+  exit 1
+fi
+
+while read -r _ local_sha _ _; do
+  # An all-zero commit means the branch is being deleted, so there is nothing to scan.
+  case "$local_sha" in *[!0]*) ;; *) continue ;; esac
+  gitleaks git --log-opts="$local_sha --not --remotes" --ignore-gitleaks-allow --redact --verbose --no-banner . || exit 1
+done
