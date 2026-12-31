@@ -5,7 +5,12 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores(["**/dist/**", "**/routeTree.gen.ts", ".claude/**"]),
+  globalIgnores([
+    "**/dist/**",
+    "**/routeTree.gen.ts",
+    "apps/client/src/shadcn/**",
+    ".claude/**",
+  ]),
   {
     files: ["**/*.{ts,tsx}"],
     extends: [js.configs.recommended, tseslint.configs.recommended],
